@@ -2,7 +2,6 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.5.15'
 	id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.graalvm.buildtools.native' version '0.10.6'
 }
 
 group = 'cc.kertaskerja'
@@ -45,10 +44,13 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+test {
+	jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }}", '-Xshare:off'
+}
 
 bootBuildImage {
 	imageName = "${project.name}"
-	environment = ["BP_JVM_VERSION" : "21.*", "BP_NATIVE_IMAGE": "true"]
+	environment = ["BP_JVM_VERSION" : "21.*"]
 
 	if (System.getProperty( "os.arch" ).toLowerCase().startsWith('aarch')) {
 		builder = "paketobuildpacks/builder-jammy-buildpackless-tiny"

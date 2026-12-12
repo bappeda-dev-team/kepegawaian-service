@@ -5,8 +5,8 @@ server:
     connection-timeout: 3s
     keepalive-timeout: 10s
     threads:
-      max: 1000
-      min-spare: 300
+      max: 20
+      min-spare: 2
 
 spring:
   application:
