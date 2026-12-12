@@ -1,12 +1,13 @@
 package cc.kertaskerja.kepegawaian.identity.domain;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Set;
 
 public interface IdentityService {
-    CreateUserResult createUser(CreateIdentityRequest request);
+    CreateUserResult createUser(@Valid CreateIdentityRequest request);
 
-    void updateUser(String userId, UpdateIdentityRequest request);
+    void updateUser(String userId,@Valid  UpdateIdentityRequest request);
 
     void disableUser(String userId);
 

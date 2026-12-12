@@ -1,6 +1,5 @@
 package cc.kertaskerja.kepegawaian.identity.domain;
 
-import jakarta.validation.Valid;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.springframework.stereotype.Service;
 
@@ -16,14 +15,14 @@ public class KeycloakIdentityService implements IdentityService {
     }
 
     @Override
-    public CreateUserResult createUser(@Valid CreateIdentityRequest request) {
+    public CreateUserResult createUser(CreateIdentityRequest request) {
         return keycloakAdminClient.createUser(request);
     }
 
     @Override
     public void updateUser(
             String userId,
-            @Valid UpdateIdentityRequest request) {
+            UpdateIdentityRequest request) {
         keycloakAdminClient.updateUser(userId, request);
     }
 
