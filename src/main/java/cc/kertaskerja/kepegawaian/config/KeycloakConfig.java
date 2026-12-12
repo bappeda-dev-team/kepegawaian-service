@@ -6,9 +6,12 @@ import org.keycloak.admin.client.KeycloakBuilder;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+// for graalvm
+import org.springframework.context.annotation.ImportRuntimeHints;
 
 @Configuration
 @EnableConfigurationProperties(IdentityProperties.class)
+@ImportRuntimeHints(KeycloakRuntimeHints.class)
 public class KeycloakConfig {
 
     @Bean
